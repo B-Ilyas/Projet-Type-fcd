@@ -1,0 +1,19 @@
+{{- if .Values.prometheusRules.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: platform-rules
+  namespace: platform
+spec:
+  groups:
+    - name: platform.rules
+      rules:
+        - alert: ApiHighErrorRate
+          expr: |
+            0
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: "API high error rate (placeholder)"
+{{- end }}

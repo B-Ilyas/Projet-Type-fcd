@@ -1,0 +1,13 @@
+{{- if .Values.grafanaAgent.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-agent-config
+  namespace: platform
+data:
+  agent.yaml: |
+    # Placeholder config.
+    # In real missions: configure metrics/logs shipping (Prometheus remote_write, Loki, etc.)
+    server:
+      log_level: info
+{{- end }}

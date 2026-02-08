@@ -1,0 +1,5 @@
+grafanaAgent:
+  enabled: true
+
+prometheusRules:
+  enabled: true
